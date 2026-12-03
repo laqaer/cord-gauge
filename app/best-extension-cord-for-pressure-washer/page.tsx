@@ -82,12 +82,18 @@ export default function PressureWasherPage() {
           headline: title,
           description,
           path: "/best-extension-cord-for-pressure-washer",
+          dateModified: "2026-12-03",
         })}
       />
       {faq.script}
       <GuideHero
         kicker="Pressure washer"
         title="Extension cord sizing for a 15 A pressure washer"
+        answer={[
+          `A 15 A electric pressure washer picks ${recommendAwg(15, 25)} AWG at 25 feet, ${recommendAwg(15, 50)} AWG at 50 feet, and ${recommendAwg(15, 100)} AWG at 100 feet.`,
+          `At 50 feet, ${recommendAwg(15, 50)} AWG drops ${formatDrop(recommendAwg(15, 50), 15, 50)}.`,
+          `At 100 feet, ${recommendAwg(15, 100)} AWG drops ${formatDrop(recommendAwg(15, 100), 15, 100)}.`,
+        ].join(" ")}
         dek="A typical electric pressure washer is a 13–15 A, 120 V motor that lives outdoors. Size the cord for the nameplate and the feet to the outlet — then buy that gauge in an SJTW jacket."
       />
 
