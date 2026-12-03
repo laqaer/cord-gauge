@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 const path = "/extension-cord-gauge-calculator";
 const title = "Extension cord gauge calculator";
 const description =
-  "Extension cord gauge calculator for 10, 13, and 15 amp tools at 25, 50, and 100 feet. Copper voltage drop, the AWG pick, and a cord only when the listing matches.";
+  "Extension cord gauge calculator for 10, 13, and 15 amp tools at 25, 50, and 100 feet. Copper voltage drop, the AWG pick, and a cord when the listing matches.";
 
 const faq = [
   {
@@ -33,6 +33,10 @@ const faq = [
     answer:
       "No. SJTW is an outdoor jacket rating. A 16 AWG SJTW cord is still 16 AWG. Match amps and length first, then confirm the jacket is rated for where the cord will lie.",
   },
+  {
+    question: "What is the voltage drop at 100 feet on a 15 amp tool?",
+    answer: `At 100 feet and 15 A, ${recommendAwg(15, 100)} AWG drops ${formatDrop(recommendAwg(15, 100), 15, 100)} and 12 AWG drops ${formatDrop(12, 15, 100)}. The shop pick at that length is ${recommendAwg(15, 100)} AWG.`,
+  },
 ];
 
 export const metadata: Metadata = {
@@ -48,7 +52,7 @@ export default function CalculatorPage() {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <JsonLd data={articleJsonLd({ headline: title, description, path, dateModified: "2026-11-28" })} />
+      <JsonLd data={articleJsonLd({ headline: title, description, path, dateModified: "2026-12-03" })} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -63,6 +67,11 @@ export default function CalculatorPage() {
       <GuideHero
         kicker="Calculator"
         title="Extension cord gauge from amps and length"
+        answer={[
+          `A 15 A tool at 50 feet picks ${recommendAwg(15, 50)} AWG, which drops ${formatDrop(recommendAwg(15, 50), 15, 50)}.`,
+          `At 100 feet the pick is ${recommendAwg(15, 100)} AWG, which drops ${formatDrop(recommendAwg(15, 100), 15, 100)}.`,
+          `A 10 A load at 25 feet picks ${recommendAwg(10, 25)} AWG.`,
+        ].join(" ")}
         dek="Enter the nameplate, not the box. The result is a copper planning pick for a 120 V cord, plus a product link only when we have checked that the listing is that gauge and length and can be bought."
       />
 

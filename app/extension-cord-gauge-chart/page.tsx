@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RelatedGuides } from "@/components/related-guides";
 import { GaugePicker } from "@/components/gauge-picker";
 import { ShopBuyLine, ShopCords } from "@/components/shop-cords";
-import { awgOrder, gaugeChart, listedAmpNotes } from "@/lib/cords";
+import { awgOrder, formatDrop, gaugeChart, listedAmpNotes, recommendAwg } from "@/lib/cords";
 import { specialtyLoadHrefs, specialtyLoadWhy, toolBuyerHrefs, toolBuyerWhy } from "@/lib/guides";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
@@ -48,6 +48,10 @@ const faq = guideFaq([
     answer:
       "No. Shop pick is the thinnest AWG in this set that keeps a 120 V motor-tool load near 3% at that length, then rounded thicker when the math is close. Confirm the cord's marked ampacity and plug rating. A 12 AWG cord with a 15 A plug is a 15 A cord.",
   },
+  {
+    question: "What gauge extension cord for a 15 amp tool at 50 and 100 feet?",
+    answer: `At 50 feet and 15 A the shop pick is ${recommendAwg(15, 50)} AWG, which drops ${formatDrop(recommendAwg(15, 50), 15, 50)}. 14 AWG drops ${formatDrop(14, 15, 50)} at that same load. At 100 feet the shop pick is ${recommendAwg(15, 100)} AWG, which drops ${formatDrop(recommendAwg(15, 100), 15, 100)}.`,
+  },
 ]);
 
 export default function GaugeChartPage() {
@@ -58,13 +62,18 @@ export default function GaugeChartPage() {
           headline: title,
           description,
           path: "/extension-cord-gauge-chart",
-          dateModified: "2026-11-28",
+          dateModified: "2026-12-03",
         })}
       />
       {faq.script}
       <GuideHero
         kicker="Master chart"
         title="Extension cord gauge by amps and length"
+        answer={[
+          `For a 15 A tool, the shop pick is ${recommendAwg(15, 25)} AWG at 25 feet, ${recommendAwg(15, 50)} AWG at 50 feet, and ${recommendAwg(15, 100)} AWG at 100 feet.`,
+          `At 50 feet and 15 A, ${recommendAwg(15, 50)} AWG drops ${formatDrop(recommendAwg(15, 50), 15, 50)} and 14 AWG drops ${formatDrop(14, 15, 50)}.`,
+          `At 100 feet and 15 A, ${recommendAwg(15, 100)} AWG drops ${formatDrop(recommendAwg(15, 100), 15, 100)}.`,
+        ].join(" ")}
         dek="Use the nameplate amps and the actual run. Then pick AWG so voltage drop stays in a range a motor tool can live with. The printed “heavy duty” is not a spec."
       />
       <GaugePicker />
