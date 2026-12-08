@@ -95,7 +95,7 @@ export default function EngineBlockHeaterCordPage() {
           heaterDropLine(lightWatts, 50),
           heaterDropLine(heavyWatts, 50),
         ].join(" ")}
-        dek="The watts printed on the heater are the load. This page plans the two ends of that common range and does not quote a brand's spec."
+        dek="The watts printed on the heater are the load. This page plans the two ends of that common range and does not quote a manufacturer spec."
         reviewedLabel={reviewedDecember2026Label}
       />
 
@@ -105,7 +105,7 @@ export default function EngineBlockHeaterCordPage() {
           {heavyWatts} W on {heaterVolts} V. {lightWatts} W divided by {heaterVolts} is the cord
           load, shown here as {formatHeaterAmps(lightWatts)}. {heavyWatts} W is{" "}
           {formatHeaterAmps(heavyWatts)}. The voltage drop uses the unrounded quotient. This page
-          uses those two planning loads. Your heater's label is the load that counts. A diesel or
+          uses those two planning loads. The label on your heater is the load that counts. A diesel or
           a larger engine can be outside that range.
         </p>
         <p>
