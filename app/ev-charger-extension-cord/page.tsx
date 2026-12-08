@@ -14,12 +14,14 @@ const path = "/ev-charger-extension-cord";
 const title = "EV charger extension cord";
 const description =
   "EV charger extension cord: most EVSE makers say not to use a household cord. Where a cord is allowed, use a short outdoor 12 AWG or heavier cord. A J1772 extension is a different cable, and only if that maker allows it.";
+const metaDescription =
+  "Most EVSE makers say not to use a household cord. If allowed, use a short outdoor 12 AWG or heavier cord, or a J1772 extension only if that maker allows it.";
 
 export const metadata: Metadata = {
   title,
-  description,
+  description: metaDescription,
   alternates: { canonical: path },
-  openGraph: { ...openGraphImage, title, description, url: path },
+  openGraph: { ...openGraphImage, title, description: metaDescription, url: path },
 };
 
 const faq = guideFaq([

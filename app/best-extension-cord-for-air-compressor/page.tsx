@@ -11,14 +11,15 @@ import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
 
 const title = "Best extension cord for an air compressor (15 A)";
+const metaTitle = "Best extension cord for an air compressor";
 const description =
   "Extension cord gauge for a 15 A portable air compressor. Nameplate vs start surge, why thin cords trip and heat, and when 12 AWG vs 10 AWG.";
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description,
   alternates: { canonical: "/best-extension-cord-for-air-compressor" },
-  openGraph: { ...openGraphImage, title, description, url: "/best-extension-cord-for-air-compressor" },
+  openGraph: { ...openGraphImage, title: metaTitle, description, url: "/best-extension-cord-for-air-compressor" },
 };
 
 const faq = guideFaq([
