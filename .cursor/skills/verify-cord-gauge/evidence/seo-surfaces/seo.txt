@@ -1,3 +1,4 @@
 robots: 200
-sitemap-locs: 20
+sitemap-locs: 22
 ads: comment-only
+seo: pass

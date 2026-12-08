@@ -40,6 +40,8 @@ const SITEMAP_PATHS = [
   "/best-extension-cord-for-welder",
   "/ev-charger-extension-cord",
   "/refrigerator-extension-cord",
+  "/space-heater-extension-cord",
+  "/engine-block-heater-extension-cord",
 ];
 
 const PRODUCTION_HOSTS = [

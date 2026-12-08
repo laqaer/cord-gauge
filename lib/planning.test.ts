@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { recommendAwg, voltageDropPercent, voltageDropVolts } from "./cords.ts";
+import { formatDrop, recommendAwg, voltageDropPercent, voltageDropVolts } from "./cords.ts";
 import { AMAZON_TAG, amazonSearchUrl, amazonUrl, cordPickGrid, products, selectProducts } from "./affiliates.ts";
 import { guides, guidesByHref, specialtyLoadHrefs, specialtyLoadWhy, toolBuyerHrefs, toolBuyerWhy } from "./guides.ts";
+import {
+  ampsFromWatts,
+  blockHeaterCordRuns,
+  cordsForBlockHeaterRun,
+  heaterDropLine,
+  spaceHeaterCords,
+  spaceHeaterWatts,
+} from "./heater-loads.ts";
+import { articleJsonLd, breadcrumbJsonLd } from "./schema.ts";
+import { lastReviewed, reviewedDecember2026, site } from "./site.ts";
 
 test("15 A voltage drop uses the two-way copper path", () => {
   assert.equal(voltageDropVolts(12, 15, 100), 5.79);
@@ -157,4 +167,79 @@ test("specialty load guides are real pages the chart can link", () => {
     assert.equal(guides.some((guide) => guide.href === href), true);
     assert.ok(specialtyLoadWhy[href].length > 0);
   }
+});
+
+test("heater cords stay inside the page gauge and length", () => {
+  assert.equal(ampsFromWatts(spaceHeaterWatts), 12.5);
+  assert.equal(ampsFromWatts(400), 400 / 120);
+  const space = spaceHeaterCords();
+  assert.deepEqual(
+    space.map((product) => product.asin),
+    ["B0CQ23CMKP"],
+  );
+  for (const product of space) {
+    assert.equal(product.awg, 12);
+    assert.ok(product.lengthFt <= 25);
+    assert.ok(recommendAwg(ampsFromWatts(spaceHeaterWatts), product.lengthFt) >= product.awg);
+  }
+
+  const expectedAsins: Record<string, string[]> = {
+    "light-25": [],
+    "light-50": ["B00065UZG8"],
+    "light-100": ["B00004SQF5"],
+    "heavy-25": ["B0CQ23CMKP"],
+    "heavy-50": ["B00004SQF4"],
+    "heavy-100": [],
+  };
+  for (const run of blockHeaterCordRuns) {
+    const cords = cordsForBlockHeaterRun(run);
+    assert.deepEqual(
+      cords.map((product) => product.asin),
+      expectedAsins[run.id],
+      run.id,
+    );
+    for (const product of cords) {
+      assert.equal(product.awg, run.awg);
+      assert.equal(product.lengthFt, run.lengthFt);
+      assert.ok(recommendAwg(ampsFromWatts(run.watts), product.lengthFt) >= product.awg);
+    }
+  }
+
+  assert.equal(formatDrop(12, 12.5, 25), "1.2 V (1.0%)");
+  assert.equal(formatDrop(12, 12.5, 50), "2.4 V (2.0%)");
+  assert.equal(formatDrop(14, 400 / 120, 50), "1.0 V (0.9%)");
+  assert.match(heaterDropLine(1500, 50), /2\.4 V \(2\.0%\)/);
+  assert.match(heaterDropLine(400, 50), /1\.0 V \(0\.9%\)/);
+  assert.equal(recommendAwg(ampsFromWatts(1500), 25), 14);
+  assert.equal(recommendAwg(ampsFromWatts(1500), 100), 10);
+  assert.equal(recommendAwg(ampsFromWatts(400), 50), 14);
+  assert.equal(recommendAwg(ampsFromWatts(400), 100), 12);
+});
+
+test("heater pages can publish on 2026-12-07 without moving older articles", () => {
+  const article = articleJsonLd({
+    headline: "Space heater extension cord",
+    description: "Space heater extension cord",
+    path: "/space-heater-extension-cord",
+    datePublished: reviewedDecember2026,
+    dateModified: reviewedDecember2026,
+  });
+  assert.equal(article.datePublished, "2026-12-07");
+  assert.equal(article.dateModified, "2026-12-07");
+
+  const crumbs = breadcrumbJsonLd({
+    name: "Engine block heater extension cord",
+    path: "/engine-block-heater-extension-cord",
+  });
+  assert.equal(crumbs["@type"], "BreadcrumbList");
+  assert.equal(crumbs.itemListElement.length, 2);
+  assert.equal(crumbs.itemListElement[1].item, `${site.url}/engine-block-heater-extension-cord`);
+
+  const older = articleJsonLd({
+    headline: "About",
+    description: "About",
+    path: "/about",
+  });
+  assert.equal(older.datePublished, site.updated);
+  assert.equal(older.dateModified, lastReviewed);
 });

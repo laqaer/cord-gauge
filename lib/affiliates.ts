@@ -136,3 +136,18 @@ export function selectProducts(input?: { pick?: Awg; lengthFt?: number; amps?: n
     note: `The chart pick for this run is ${input.pick} AWG. CordGauge does not currently link a checked, in-stock ${lengthLabel}${input.pick} AWG cord. A cord below is a different gauge. It is not a substitute for that pick.`,
   };
 }
+
+export function productsForRun(input: {
+  awg: Awg;
+  amps: number;
+  maxLengthFt: number;
+  minLengthFt?: number;
+}): AffiliateProduct[] {
+  const selection = selectProducts({
+    pick: input.awg,
+    amps: input.amps,
+    lengthFt: input.minLengthFt,
+  });
+  if (selection.note) return [];
+  return selection.products.filter((product) => product.lengthFt <= input.maxLengthFt);
+}

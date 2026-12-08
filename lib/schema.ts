@@ -1,4 +1,4 @@
-import { lastReviewed, site } from "@/lib/site";
+import { lastReviewed, site } from "./site.ts";
 
 export function websiteJsonLd() {
   return {
@@ -21,6 +21,7 @@ export function articleJsonLd(input: {
   headline: string;
   description: string;
   path: string;
+  datePublished?: string;
   dateModified?: string;
 }) {
   const url = `${site.url}${input.path}`;
@@ -31,7 +32,7 @@ export function articleJsonLd(input: {
     description: input.description,
     url,
     mainEntityOfPage: url,
-    datePublished: site.updated,
+    datePublished: input.datePublished ?? site.updated,
     dateModified: input.dateModified ?? lastReviewed,
     inLanguage: "en-US",
     author: {
@@ -42,6 +43,27 @@ export function articleJsonLd(input: {
       "@type": "Organization",
       name: site.publisher,
     },
+  };
+}
+
+export function breadcrumbJsonLd(input: { name: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: site.name,
+        item: site.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: input.name,
+        item: `${site.url}${input.path}`,
+      },
+    ],
   };
 }
 

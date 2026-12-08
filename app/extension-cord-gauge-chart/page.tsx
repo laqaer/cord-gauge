@@ -11,6 +11,7 @@ import { awgOrder, formatDrop, gaugeChart, listedAmpNotes, recommendAwg } from "
 import { specialtyLoadHrefs, specialtyLoadWhy, toolBuyerHrefs, toolBuyerWhy } from "@/lib/guides";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
+import { reviewedDecember2026 } from "@/lib/site";
 
 const title = "Extension cord gauge chart (AWG × amps × feet)";
 const description =
@@ -62,7 +63,7 @@ export default function GaugeChartPage() {
           headline: title,
           description,
           path: "/extension-cord-gauge-chart",
-          dateModified: "2026-12-03",
+          dateModified: reviewedDecember2026,
         })}
       />
       {faq.script}
@@ -85,6 +86,14 @@ export default function GaugeChartPage() {
           (SJTW, SJT, SOOW) is a weather and oil story — see{" "}
           <Link href="/outdoor-extension-cord-gauge-sjtw">outdoor / SJTW</Link> — not a substitute
           for gauge.
+        </p>
+        <p>
+          A space heater and an engine block heater need their own pages. Plug the heater into a
+          wall outlet, and read the{" "}
+          <Link href="/space-heater-extension-cord">space heater extension cord</Link> page before
+          you add a cord. Size an engine block heater as an outdoor run on the{" "}
+          <Link href="/engine-block-heater-extension-cord">engine block heater extension cord</Link>{" "}
+          page.
         </p>
 
         <h2>What these numbers are</h2>
@@ -150,7 +159,7 @@ export default function GaugeChartPage() {
         compact
         hrefs={specialtyLoadHrefs}
         whyByHref={specialtyLoadWhy}
-        heading="RV, generator, lights, welder, EV, fridge"
+        heading="RV, generator, lights, welder, EV, fridge, heaters"
         intro="These loads are not a 15 A shop tool. The plug and the cord rating change."
       />
 
