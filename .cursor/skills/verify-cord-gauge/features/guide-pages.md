@@ -44,6 +44,8 @@ Hub cards and the footer, using `guides[].title`:
 - `Extension cord for a welder` → `/best-extension-cord-for-welder` — `h1` `Extension cord for a welder`
 - `EV charger extension cord` → `/ev-charger-extension-cord` — `h1` `EV charger extension cord`
 - `Refrigerator extension cord` → `/refrigerator-extension-cord` — `h1` `Refrigerator extension cord`
+- `Space heater extension cord` → `/space-heater-extension-cord` — `h1` `Space heater extension cord`
+- `Engine block heater extension cord` → `/engine-block-heater-extension-cord` — `h1` `Engine block heater extension cord`
 
 `10 vs 12`, the table saw, the air compressor, the pressure washer, and the daisy-chain page are not in the header. Their hub card is an entry. The calculator page is covered by `gauge-calculator.md`, not here.
 
@@ -70,4 +72,4 @@ Preconditions:
 - Related links at the bottom of a guide are another entry only when you start from that guide. Opening them does not cover the hub card.
 - Do not follow Amazon names (`View … on Amazon`) from a guide. The article `h1` is the proof, not a product page.
 - Unknown URLs render `That run is not on the reel`, not a guide `h1`. A 404 is not a substitute for a missing guide.
-- There is no breadcrumb and no on-page TOC. Do not wait for those handles.
+- There is no visible breadcrumb and no on-page TOC. Do not wait for those handles. `/space-heater-extension-cord` and `/engine-block-heater-extension-cord` add BreadcrumbList JSON-LD only.

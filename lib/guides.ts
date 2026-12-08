@@ -125,6 +125,20 @@ export const guides: Guide[] = [
     description:
       "Refrigerator extension cord: many manuals say plug into a grounded outlet. If a cord is unavoidable, use one short 12 or 14 AWG 3-prong cord rated for the nameplate amps.",
   },
+  {
+    href: "/space-heater-extension-cord",
+    title: "Space heater extension cord",
+    dek: "Makers say plug a space heater into a wall outlet. If a cord cannot be avoided, use one short 12 AWG cord marked 15 A, fully uncoiled.",
+    description:
+      "Space heater makers and fire-safety guidance say plug into a wall outlet. If a cord cannot be avoided, use one short 12 AWG cord marked 15 A, fully uncoiled.",
+  },
+  {
+    href: "/engine-block-heater-extension-cord",
+    title: "Engine block heater extension cord",
+    dek: "An outdoor-rated cord for a block heater. 12 or 14 AWG follows a 400 W to 1500 W planning range and the length of the run.",
+    description:
+      "Outdoor-rated cord for an engine block heater, with 12 or 14 AWG chosen from a 400 W to 1500 W planning range and the length of the run.",
+  },
 ];
 
 export function guideByHref(href: string): Guide | undefined {
@@ -155,6 +169,8 @@ export const specialtyLoadHrefs = [
   "/best-extension-cord-for-welder",
   "/ev-charger-extension-cord",
   "/refrigerator-extension-cord",
+  "/space-heater-extension-cord",
+  "/engine-block-heater-extension-cord",
 ] as const;
 
 export const specialtyLoadWhy: Record<(typeof specialtyLoadHrefs)[number], string> = {
@@ -168,6 +184,10 @@ export const specialtyLoadWhy: Record<(typeof specialtyLoadHrefs)[number], strin
     "Household cords are usually disallowed. Short 12 AWG, or a J1772 extension only if the maker allows it.",
   "/refrigerator-extension-cord":
     "Manual first. If a cord is unavoidable, one short 12 or 14 AWG 3-prong cord, never a power strip.",
+  "/space-heater-extension-cord":
+    "Wall outlet first. If a cord cannot be avoided, one short 12 AWG cord marked 15 A.",
+  "/engine-block-heater-extension-cord":
+    "14 AWG at 50 ft for a 400 W heater. 12 AWG when the load or the run needs it.",
 };
 
 export const toolBuyerWhy: Record<(typeof toolBuyerHrefs)[number], string> = {

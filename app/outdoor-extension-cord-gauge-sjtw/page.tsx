@@ -8,6 +8,7 @@ import { RelatedGuides } from "@/components/related-guides";
 import { ShopBuyLine, ShopCords } from "@/components/shop-cords";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/schema";
+import { reviewedDecember2026 } from "@/lib/site";
 
 const title = "Outdoor extension cord gauge and SJTW";
 const description =
@@ -75,7 +76,7 @@ export default function OutdoorSjtwPage() {
           headline: title,
           description,
           path: "/outdoor-extension-cord-gauge-sjtw",
-          dateModified: "2026-11-28",
+          dateModified: reviewedDecember2026,
         })}
       />
       {faq.script}
@@ -152,6 +153,13 @@ export default function OutdoorSjtwPage() {
           <li>Keep connections off the ground where you can. A listed-while-wet connector is a product, not a hope.</li>
           <li>Cold weather stiffens thermoplastic. If you work winters, a rubber outdoor type is a comfort buy, not a voltage-drop buy.</li>
         </ul>
+        <p>
+          A space heater still belongs in a wall outlet. Read the{" "}
+          <Link href="/space-heater-extension-cord">space heater extension cord</Link> page before
+          you add a cord. An engine block heater runs outdoors in the cold. The{" "}
+          <Link href="/engine-block-heater-extension-cord">engine block heater extension cord</Link>{" "}
+          page pairs that outdoor jacket with 12 or 14 AWG by length.
+        </p>
 
         <h2>What we are not claiming</h2>
         <p>
