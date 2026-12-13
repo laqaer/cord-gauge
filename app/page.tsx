@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GaugePicker } from "@/components/gauge-picker";
@@ -36,6 +37,7 @@ export default function HomePage() {
       </section>
 
       <section id="how-to-pick" className="band scroll-mt-8">
+        <Image src="/shop-cord.webp" alt="" width={582} height={640} unoptimized className="shop-cord" />
         <h2 className="band-title">How to pick a cord</h2>
         <ol className="step-grid">
           {pickSteps.map((step) => (

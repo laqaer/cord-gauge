@@ -858,3 +858,6 @@ select:focus-visible {
   .catalog-filters { gap:.7rem; }
   .catalog-filters label { flex-basis:7.2rem; }
 }
+
+#how-to-pick .shop-cord { float: right; width: clamp(4rem, 10vw, 7rem); height: auto; margin: 0 0 1rem 1.5rem; }
+#how-to-pick .step-grid { clear: both; }
