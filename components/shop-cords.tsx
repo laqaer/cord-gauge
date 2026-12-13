@@ -66,7 +66,7 @@ function LengthAwgTable() {
                 <th scope="row">{row[0].lengthFt} ft</th>
                 {row.map((cell) => (
                   <td key={cell.awg}>
-                    <AmazonLink href={cell.href} asin={cell.asin ?? undefined} label={cell.label}>
+                    <AmazonLink compact href={cell.href} asin={cell.asin ?? undefined} label={cell.label}>
                       {cell.awg} AWG
                     </AmazonLink>
                   </td>
@@ -77,6 +77,21 @@ function LengthAwgTable() {
         </table>
       </div>
     </>
+  );
+}
+
+export function CordSearch({ search }: { search: { label: string; href: string } }) {
+  return (
+    <div className="shop-row">
+      <div>
+        <p className="shop-label">{search.label}</p>
+        <p className="shop-spec">
+          No verified product for this combination. Check the gauge, length, plug and
+          marked amp rating on the listing. Search results can include other sizes.
+        </p>
+      </div>
+      <AmazonLink href={search.href} label={search.label} />
+    </div>
   );
 }
 
@@ -97,26 +112,28 @@ export function ShopCords({
     <section className="shop-panel" id="shop-cords">
       <h2>{heading}</h2>
       <p className="shop-intro">
-        Named SJTW cords checked against the Amazon listing for gauge, length, and a live buy box.
-        Links go to Amazon (Associates tag laqaer-20). We may earn a commission. No scores and no
-        prices.
+        {selection.search
+          ? "This link opens an Amazon search, not a specific product."
+          : "Confirm the selected size and rating on Amazon before ordering."}{" "}
+        We may earn a commission from qualifying purchases.
       </p>
       {lengthByAwg ? <LengthAwgTable /> : null}
-      {selection.note ? <p className="shop-caution">{selection.note}</p> : null}
-      <ul className="shop-list">
-        {selection.products.map((product) => (
-          <li key={product.asin} className="shop-row">
-            <div>
-              <p className="shop-label">{product.label}</p>
-              <p className="shop-spec">
-                {product.awg} AWG · {product.lengthFt} ft · {product.jacket}
-              </p>
-              {product.note ? <p className="shop-row-note">{product.note}</p> : null}
-            </div>
-            <AmazonLink asin={product.asin} label={product.label} />
-          </li>
-        ))}
-      </ul>
+      {selection.search ? <CordSearch search={selection.search} /> : (
+        <ul className="shop-list">
+          {selection.products.map((product) => (
+            <li key={product.asin} className="shop-row">
+              <div>
+                <p className="shop-label">{product.label}</p>
+                <p className="shop-spec">
+                  {product.awg} AWG · {product.lengthFt} ft · {product.jacket}
+                </p>
+                {product.note ? <p className="shop-row-note">{product.note}</p> : null}
+              </div>
+              <AmazonLink asin={product.asin} label={product.label} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

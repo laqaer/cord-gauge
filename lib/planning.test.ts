@@ -8,8 +8,6 @@ import {
   blockHeaterCordRuns,
   cordsForBlockHeaterRun,
   heaterDropLine,
-  spaceHeaterCords,
-  spaceHeaterWatts,
 } from "./heater-loads.ts";
 import { articleJsonLd, breadcrumbJsonLd } from "./schema.ts";
 import { lastReviewed, reviewedDecember2026, site } from "./site.ts";
@@ -46,57 +44,29 @@ test("in-stock shop links match gauge and length", () => {
     );
   }
 
-  const fifty = selectProducts({ pick: 12, lengthFt: 50 });
-  assert.equal(fifty.note, null);
-  assert.deepEqual(
-    fifty.products.map((product) => product.lengthFt),
-    [50, 100],
-  );
+  assert.equal(selectProducts().products.length, 4);
+});
 
-  const fourteenFifty = selectProducts({ pick: 14, lengthFt: 50 });
-  assert.equal(fourteenFifty.note, null);
-  assert.deepEqual(
-    fourteenFifty.products.map((product) => product.asin),
-    ["B00065UZG8"],
-  );
-
-  const twelveShort = selectProducts({ pick: 12, lengthFt: 25 });
-  assert.equal(twelveShort.note, null);
-  assert.deepEqual(
-    twelveShort.products.map((product) => product.asin),
-    ["B0CQ23CMKP", "B00004SQF4", "B00004SQF5"],
-  );
-
-  const hundred = selectProducts({ pick: 10, lengthFt: 100 });
-  assert.match(hundred.note ?? "", /10 AWG/);
-  assert.deepEqual(
-    hundred.products.map((product) => product.asin),
-    ["B00004SQF5"],
-  );
-
-  const light = selectProducts({ pick: 16, lengthFt: 25 });
-  assert.match(light.note ?? "", /16 AWG/);
-  assert.equal(light.products.length, 4);
-
-  assert.equal(recommendAwg(13, 25), 14);
-  assert.equal(recommendAwg(13, 50), 12);
-  const thirteenShort = selectProducts({ pick: 14, lengthFt: 25, amps: 13 });
-  assert.match(thirteenShort.note ?? "", /14 AWG/);
-  assert.equal(
-    thirteenShort.products.some((product) => product.asin === "B00065UZG8"),
-    false,
-  );
-  assert.deepEqual(
-    thirteenShort.products.map((product) => product.asin),
-    ["B0CQ23CMKP", "B00004SQF4", "B00004SQF5"],
-  );
-
-  const tenAtFifty = selectProducts({ pick: 14, lengthFt: 50, amps: 10 });
-  assert.equal(tenAtFifty.note, null);
-  assert.deepEqual(
-    tenAtFifty.products.map((product) => product.asin),
-    ["B00065UZG8"],
-  );
+test("each calculator result links only to the selected length and gauge", () => {
+  for (const amps of [10, 13, 15]) {
+    for (const lengthFt of [25, 50, 100]) {
+      const pick = recommendAwg(amps, lengthFt);
+      const result = selectProducts({ pick, amps, lengthFt });
+      const exact = products.find(p => p.awg === pick && p.lengthFt === lengthFt);
+      if (exact) {
+        assert.deepEqual(result.products, [exact]);
+        assert.equal(result.search, null);
+      } else {
+        assert.deepEqual(result.products, []);
+        assert.ok(result.search);
+        const url = new URL(result.search.href);
+        assert.equal(url.origin + url.pathname, "https://www.amazon.com/s");
+        assert.deepEqual(url.searchParams.getAll("tag"), [AMAZON_TAG]);
+        assert.equal(url.searchParams.get("k"), `${lengthFt} ft ${pick} AWG extension cord`);
+      }
+    }
+  }
+  assert.deepEqual(selectProducts({ pick: 12, amps: 15, lengthFt: 100 }), { products: [], search: null });
 });
 
 test("length by gauge shop links use laqaer-20 and only the checked ASINs", () => {
@@ -169,20 +139,9 @@ test("specialty load guides are real pages the chart can link", () => {
   }
 });
 
-test("heater cords stay inside the page gauge and length", () => {
-  assert.equal(ampsFromWatts(spaceHeaterWatts), 12.5);
+test("block heater cords stay inside the page gauge and length", () => {
+  assert.equal(ampsFromWatts(1500), 12.5);
   assert.equal(ampsFromWatts(400), 400 / 120);
-  const space = spaceHeaterCords();
-  assert.deepEqual(
-    space.map((product) => product.asin),
-    ["B0CQ23CMKP"],
-  );
-  for (const product of space) {
-    assert.equal(product.awg, 12);
-    assert.ok(product.lengthFt <= 25);
-    assert.ok(recommendAwg(ampsFromWatts(spaceHeaterWatts), product.lengthFt) >= product.awg);
-  }
-
   const expectedAsins: Record<string, string[]> = {
     "light-25": [],
     "light-50": ["B00065UZG8"],

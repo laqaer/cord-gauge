@@ -18,7 +18,7 @@ export const reviewedDecember2026 = "2026-12-07";
 export const reviewedDecember2026Label = "December 7, 2026";
 
 export const affiliateDisclosure =
-  "CordGauge Guide is reader-supported. Some links are Amazon Associates links (tag=laqaer-20). If you buy through those links, we may earn a commission at no extra cost to you. We do not sell numbered review scores.";
+  "As an Amazon Associate I earn from qualifying purchases. Amazon Associates links open directly on Amazon at no extra cost to you.";
 
 export const electricalCaveat =
   "This is planning guidance, not an electrical-code inspection and not a substitute for the tool nameplate or the cord listing. Ampacity comes from the marked cord and plug, not from AWG alone. National Electrical Code rules, local amendments, and the equipment manual control the job. Hire a licensed electrician for new circuits, and do not use an indoor cord outdoors.";

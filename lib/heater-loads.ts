@@ -2,9 +2,7 @@ import { productsForRun, type AffiliateProduct } from "./affiliates.ts";
 import { formatDrop, recommendAwg, type Awg, type LengthFt } from "./cords.ts";
 
 export const heaterVolts = 120;
-export const spaceHeaterWatts = 1500;
 export const blockHeaterWattRange = [400, 1500] as const;
-export const spaceHeaterLengthsFt = [10, 15, 25] as const;
 export const blockHeaterLengthsFt = [25, 50, 100] as const;
 
 export function ampsFromWatts(watts: number, volts = heaterVolts): number {
@@ -13,14 +11,6 @@ export function ampsFromWatts(watts: number, volts = heaterVolts): number {
 
 export function formatHeaterAmps(watts: number, volts = heaterVolts): string {
   return `${ampsFromWatts(watts, volts).toFixed(1)} A`;
-}
-
-export function spaceHeaterCords(): AffiliateProduct[] {
-  return productsForRun({
-    awg: 12,
-    amps: ampsFromWatts(spaceHeaterWatts),
-    maxLengthFt: 25,
-  });
 }
 
 export const blockHeaterCordRuns = [

@@ -11,6 +11,8 @@ const pages = [
   "/extension-cord-gauge-chart",
   "/extension-cord-gauge-calculator",
   "/best-extension-cord-for-circular-saw",
+  "/100-foot-extension-cord-gauge",
+  "/space-heater-extension-cord",
   "/robots.txt",
   "/sitemap.xml",
   `/${INDEXNOW_KEY}.txt`,
@@ -32,6 +34,12 @@ for (const path of pages) {
       !body.includes("B01LXI1NL8") &&
       !body.includes("B09BDFM4HC") &&
       !body.includes("B09BDGHQBP");
+  }
+  if (path === "/space-heater-extension-cord") {
+    ok = ok && body.includes("Never use an extension cord") && !body.includes("tag=laqaer-20");
+  }
+  if (path === "/100-foot-extension-cord-gauge") {
+    ok = ok && body.includes("k=100+ft+10+AWG+extension+cord") && !body.includes("amazon.com/dp/");
   }
   if (path === `/${INDEXNOW_KEY}.txt`) ok = ok && body.trim() === INDEXNOW_KEY;
   if (path === "/sitemap.xml") ok = ok && body.includes("/extension-cord-gauge-calculator");

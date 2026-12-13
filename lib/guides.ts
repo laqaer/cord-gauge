@@ -128,9 +128,9 @@ export const guides: Guide[] = [
   {
     href: "/space-heater-extension-cord",
     title: "Space heater extension cord",
-    dek: "Makers say plug a space heater into a wall outlet. If a cord cannot be avoided, use one short 12 AWG cord marked 15 A, fully uncoiled.",
+    dek: "Plug a portable electric space heater directly into a wall outlet. No extension cord or power strip.",
     description:
-      "Space heater makers and fire-safety guidance say plug into a wall outlet. If a cord cannot be avoided, use one short 12 AWG cord marked 15 A, fully uncoiled.",
+      "Can you use an extension cord with a space heater? No. See why even a heavy-duty cord is not a substitute for a wall outlet.",
   },
   {
     href: "/engine-block-heater-extension-cord",
@@ -185,7 +185,7 @@ export const specialtyLoadWhy: Record<(typeof specialtyLoadHrefs)[number], strin
   "/refrigerator-extension-cord":
     "Manual first. If a cord is unavoidable, one short 12 or 14 AWG 3-prong cord, never a power strip.",
   "/space-heater-extension-cord":
-    "Wall outlet first. If a cord cannot be avoided, one short 12 AWG cord marked 15 A.",
+    "Wall outlet only. Do not use an extension cord or power strip.",
   "/engine-block-heater-extension-cord":
     "14 AWG at 50 ft for a 400 W heater. 12 AWG when the load or the run needs it.",
 };

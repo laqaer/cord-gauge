@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AmazonLink } from "@/components/amazon-link";
+import { CordSearch } from "@/components/shop-cords";
 import { CrossSection } from "@/components/marks";
 import { selectProducts } from "@/lib/affiliates";
 import {
@@ -90,20 +91,22 @@ export function GaugePicker() {
           })}
         </dl>
       </div>
-      {shop.note ? <p className="instrument-note">{shop.note}</p> : null}
-      <ul className="shop-list">
-        {shop.products.map((product) => (
-          <li key={product.asin} className="shop-row">
-            <div>
-              <p className="shop-label">{product.label}</p>
-              <p className="shop-spec">
-                {product.awg} AWG · {product.lengthFt} ft · {product.jacket}
-              </p>
-            </div>
-            <AmazonLink asin={product.asin} label={product.label} />
-          </li>
-        ))}
-      </ul>
+      <p className="instrument-note">As an Amazon Associate I earn from qualifying purchases.</p>
+      {shop.search ? <CordSearch search={shop.search} /> : (
+        <ul className="shop-list">
+          {shop.products.map((product) => (
+            <li key={product.asin} className="shop-row">
+              <div>
+                <p className="shop-label">{product.label}</p>
+                <p className="shop-spec">
+                  {product.awg} AWG · {product.lengthFt} ft · {product.jacket}
+                </p>
+              </div>
+              <AmazonLink asin={product.asin} label={product.label} />
+            </li>
+          ))}
+        </ul>
+      )}
     </form>
   );
 }

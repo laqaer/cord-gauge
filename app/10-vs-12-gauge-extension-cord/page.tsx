@@ -44,7 +44,7 @@ const faq = guideFaq([
   {
     question: "Does this page link a checked 10 AWG cord?",
     answer:
-      "No. The buy line is a 50-foot 12 AWG cord. When this page's pick is 10 AWG at 100 feet, it does not link a checked 10 AWG cord. A 12 AWG SJTW 100-foot outdoor reel is still a 12 AWG cord. A 10 AWG cable with a 15 A plug is still a 15 A cord.",
+      "No. The 10 AWG link opens search results, not a checked listing. The named product is a 50-foot 12 AWG cord. When this page's pick is 10 AWG at 100 feet, it does not link a checked 10 AWG cord. A 12 AWG SJTW 100-foot outdoor reel is still a 12 AWG cord. A 10 AWG cable with a 15 A plug is still a 15 A cord.",
   },
 ]);
 
