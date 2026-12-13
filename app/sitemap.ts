@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { lastReviewed, reviewedDecember2026, site } from "@/lib/site";
 
-const staticRoutes = ["/", "/about", "/privacy"] as const;
+const staticRoutes = ["/", "/about", "/privacy", "/outdoor-extension-cords"] as const;
 
 // Build-time metadata route for Next.js static export.
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Set([
-    "/", "/extension-cord-gauge-calculator", "/extension-cord-gauge-chart",
+    "/", "/outdoor-extension-cords", "/extension-cord-gauge-calculator", "/extension-cord-gauge-chart",
     "/space-heater-extension-cord", "/100-foot-extension-cord-gauge", "/10-vs-12-gauge-extension-cord",
   ]);
   const lastModified = (path: string) => updated.has(path) ? "2026-12-12"

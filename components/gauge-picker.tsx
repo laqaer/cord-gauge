@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { outdoorModels } from "@/lib/outdoor-models";
 import { useState } from "react";
 import { AmazonLink } from "@/components/amazon-link";
 import { CordSearch } from "@/components/shop-cords";
@@ -19,6 +21,7 @@ export function GaugePicker() {
   const [amps, setAmps] = useState<LoadAmps>(15);
   const [lengthFt, setLengthFt] = useState<LengthFt>(50);
   const pick = recommendAwg(amps, lengthFt);
+  const match = outdoorModels.find(row => row.awg === pick && row.length === lengthFt);
   const shop = selectProducts({ pick, lengthFt, amps });
 
   return (
@@ -106,6 +109,11 @@ export function GaugePicker() {
             </li>
           ))}
         </ul>
+      )}
+      {match && (
+        <Link className="text-link bench-match" href={`/outdoor-extension-cords#${match.model}`}>
+          See Southwire {match.model} · {lengthFt} ft, {pick}/3 →
+        </Link>
       )}
     </form>
   );

@@ -72,3 +72,9 @@ The calculator matches both gauge and length. When a checked listing is missing 
 - Ampacity is the marked cord and plug, not AWG alone.
 - SJTW is a jacket rating, not a thicker wire.
 - This is not electrical-code advice. Hire a licensed electrician for new circuits.
+
+### Outdoor model index
+The home calculator and calculator guide link to an exact length and gauge in
+/outdoor-extension-cords. Each of the 14 rows points to Southwire and to a disclosed
+Amazon search, not a live offer. Keep them separate from the four named ASINs and
+their click counter. Run npm test and the public health check after a site release.

@@ -1,3 +1,4 @@
+import { outdoorModels, cordQuery } from "./outdoor-models.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatDrop, recommendAwg, voltageDropPercent, voltageDropVolts } from "./cords.ts";
@@ -201,4 +202,17 @@ test("heater pages can publish on 2026-12-07 without moving older articles", () 
   });
   assert.equal(older.datePublished, site.updated);
   assert.equal(older.dateModified, lastReviewed);
+});
+
+test("each calculator result has an exact manufacturer match, never a substitute", () => {
+  assert.equal(new Set(outdoorModels.map(item => item.model)).size, 14);
+  for (const row of outdoorModels) {
+    const url = new URL(amazonSearchUrl(cordQuery(row)));
+    assert.equal(new URL(row.source).pathname.split("/").pop(), row.model);
+    assert.equal(url.searchParams.get("tag"), AMAZON_TAG);
+    assert.ok(url.searchParams.get("k")?.includes(`${row.model} ${row.length} ft ${row.awg}/3`));
+  }
+  for (const amps of [10, 13, 15]) for (const ft of [25, 50, 100]) {
+    assert.ok(outdoorModels.some(item => item.awg === recommendAwg(amps, ft) && item.length === ft));
+  }
 });
