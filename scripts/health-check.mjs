@@ -8,6 +8,7 @@ const HOST = "https://www.cordgaugeguide.com";
 const INDEXNOW_KEY = "8601e4edc7ea47dc85f95937f927d93f";
 const pages = [
   "/",
+  "/outdoor-extension-cords",
   "/extension-cord-gauge-chart",
   "/extension-cord-gauge-calculator",
   "/best-extension-cord-for-circular-saw",
@@ -34,6 +35,10 @@ for (const path of pages) {
       !body.includes("B01LXI1NL8") &&
       !body.includes("B09BDFM4HC") &&
       !body.includes("B09BDGHQBP");
+  }
+  if (path === "/outdoor-extension-cords") {
+    ok = ok && body.includes("2689SW0002") && body.includes("2307SW8803") &&
+      (body.match(/<a [^>]*href="https:\/\/www\.amazon\.com\/s\?[^"]*tag=laqaer-20/g) ?? []).length === 14;
   }
   if (path === "/space-heater-extension-cord") {
     ok = ok && body.includes("Never use an extension cord") && !body.includes("tag=laqaer-20");

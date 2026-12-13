@@ -5,11 +5,14 @@ import { HeroCord } from "@/components/hero-cord";
 import { ShopBuyLine, ShopCords } from "@/components/shop-cords";
 import { gaugeChart, pickSteps } from "@/lib/cords";
 import { guides } from "@/lib/guides";
-import { site } from "@/lib/site";
+import { openGraphImage, twitterWithImage } from "@/lib/metadata";
 
+const title = "Extension cord gauge chart and calculator";
+const description = "Enter tool amps and cord length to compare 120 V voltage drop. Check the AWG chart and find outdoor extension cords by gauge, length and model.";
 export const metadata: Metadata = {
-  title: "CordGauge Guide — Extension cord gauge by amps and length",
-  description: site.description,
+  title, description,
+  openGraph: { ...openGraphImage, title, description, url: "/" },
+  twitter: { ...twitterWithImage, title, description },
   alternates: { canonical: "/" },
 };
 
@@ -18,17 +21,18 @@ export default function HomePage() {
 
   return (
     <div className="hub">
-      <section className="hero-block">
-        <div className="hero-copy">
-          <p className="kicker">Independent AWG directory</p>
-          <h1 className="display">Pick an extension cord by amps, then length, then AWG</h1>
-          <p className="dek">
-            CordGauge Guide is a comparison hub for shop and DIY tools. Jacket color and “heavy duty”
-            on the hang tag do not tell you whether a 15 A circular saw will sag at 100 feet. Nameplate
-            amps and run length do.
-          </p>
+      <section className="bench-hero">
+        <div className="bench-intro">
+          <p className="bench-label">120 V · Copper extension cords</p>
+          <h1>What gauge extension cord do I need?</h1>
+          <p className="dek">Read the amps on your tool, then measure the distance to the outlet. Compare the voltage drop before you choose a cord.</p>
+          <div className="bench-paths">
+            <Link href="/outdoor-extension-cords">Compare 14 models →</Link>
+            <Link href="/extension-cord-gauge-chart">Gauge chart →</Link>
+          </div>
+          <HeroCord />
         </div>
-        <HeroCord />
+        <GaugePicker />
       </section>
 
       <section id="how-to-pick" className="band scroll-mt-8">
@@ -43,7 +47,6 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <GaugePicker />
 
       <section className="band">
         <h2 className="band-title">15 A shop loads, at a glance</h2>
@@ -128,8 +131,7 @@ export default function HomePage() {
       <section className="band">
         <h2 className="band-title display-section">Guides</h2>
         <p className="band-note">
-          Bookmark the page that matches the decision you are actually making — not a doorway list
-          of every cord on the shelf.
+          Browse by tool, distance or jacket marking.
         </p>
         <ul className="guide-grid">
           {guides.map((guide) => (

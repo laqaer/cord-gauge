@@ -812,3 +812,49 @@ select:focus-visible {
     transition: none !important;
   }
 }
+
+.hub:has(.bench-hero) { padding-top:2.1rem; }
+.bench-hero { display:grid; gap:2rem; align-items:center; }
+.bench-label { font-weight:600; color:var(--color-amp-dark); }
+.bench-intro h1,.catalog-page h1 { font-size:clamp(2.65rem,5.1vw,4.65rem); line-height:1.01; letter-spacing:-.035em; font-weight:700; max-width:16ch; margin-top:.7rem; }
+.bench-intro .dek { max-width:38ch; }
+.bench-intro .hero-cord { margin-top:1.25rem; }
+.bench-paths { display:flex; align-items:center; flex-wrap:wrap; gap:1.15rem; margin-top:1.7rem; }
+.bench-paths a { color:var(--color-steel); font-weight:600; border-bottom:1px solid; padding-block:.55rem; }
+.bench-paths a:first-child,.catalog-cord .buy-link,.bench-hero .buy-link { background:var(--color-steel); color:#fff9ea; padding:.74rem 1rem; border:0; }
+.bench-paths a:first-child:hover,.catalog-cord .buy-link:hover,.bench-hero .buy-link:hover { background:#0c2934; }
+.bench-hero .instrument { margin:0; background:#fffbf1; padding:clamp(1rem,2.2vw,2rem); border:1px solid #c7b9a1; border-top:6px solid var(--color-amp); }
+.bench-hero .instrument-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem; }
+.bench-hero .instrument-face { width:5rem; height:auto; }
+.bench-hero .instrument-face svg { width:3.5rem; height:3.5rem; }
+.bench-hero .instrument-note,.bench-hero .instrument-head p { font-size:.94rem; line-height:1.4; }
+.bench-hero .shop-row { flex-wrap:wrap; }
+.bench-match { display:inline-block; margin-top:.85rem; font-size:1rem; }
+.catalog-page h1 { max-width:22ch; }
+.catalog-page .dek { max-width:57ch; }
+.catalog-filters { display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:center; color:#fff9e9; background:var(--color-steel); padding:1.25rem; margin-top:2rem; }
+.catalog-filters label { flex:1 0 9rem; font-size:.95rem; }
+.catalog-filters select { display:block; margin-top:.35rem; background:#fffbf1; color:var(--color-ink); width:100%; padding:.65rem; font-size:1rem; }
+.catalog-filters button { color:inherit; cursor:pointer; border-bottom:1px solid; padding-block:.4rem; }
+.catalog-board .band-note { margin-block:1.05rem; }
+.catalog-cord { display:grid; grid-template-columns:1fr 1.7fr; align-items:center; gap:.85rem; padding:1.15rem .45rem; border-top:1px solid #cdbda3; scroll-margin-top:1rem; }
+.catalog-cord:target { background:#fbe0ad; outline:2px solid #a45923; }
+.catalog-cord h2 { font-weight:600; font-size:1.16rem; }
+.catalog-cord strong { font-size:1.8rem; line-height:1.1; display:block; color:var(--color-steel); }
+.catalog-cord .buy-link { align-self:center; }
+@media(min-width:760px) {
+  .catalog-cord { grid-template-columns:1fr 2fr .65fr auto; }
+  .catalog-cord strong { display:inline; margin-left:1rem; }
+}
+@media(min-width:970px) {
+  .bench-hero { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:4%; }
+}
+@media(max-width:759px) {
+  .bench-intro .hero-cord { display:none; }
+  .bench-hero .instrument-head { gap:.5rem; }
+  .site-nav { gap:.35rem 1rem; }
+  .catalog-page { padding-top:2rem; }
+  .bench-intro .dek { font-size:1.06rem; }
+  .catalog-filters { gap:.7rem; }
+  .catalog-filters label { flex-basis:7.2rem; }
+}
