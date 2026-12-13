@@ -7,6 +7,7 @@ import { CLICK_BEACON } from "@/lib/beacon";
 type AmazonLinkProps = {
   label: string;
   children?: ReactNode;
+  compact?: boolean;
 } & ({ href: string; asin?: string } | { asin: string; href?: undefined });
 
 function amazonDestination(props: AmazonLinkProps): string {
@@ -26,7 +27,7 @@ export function AmazonLink(props: AmazonLinkProps) {
       onClick={
         asin
           ? () => {
-              navigator.sendBeacon(
+              navigator.sendBeacon?.(
                 CLICK_BEACON,
                 JSON.stringify({
                   path: window.location.pathname || "/",
@@ -37,7 +38,8 @@ export function AmazonLink(props: AmazonLinkProps) {
           : undefined
       }
     >
-      {children ?? "View on Amazon"}
+      {children ?? (asin ? "View on Amazon" : "Search Amazon")}
+      {children && !props.compact ? <span className="text-sm"> (paid link)</span> : null}
     </a>
   );
 }

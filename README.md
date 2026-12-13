@@ -63,6 +63,7 @@ npm run build
 | `/ads.txt` | Seller file; comment-only until the pub ID above is set |
 
 Affiliate disclosure and the electrical caveat appear in the footer on every page.
+The calculator matches both gauge and length. When a checked listing is missing it opens a labeled Amazon search for that exact pair, never a substitute. The existing operations counter counts named product clicks only, not searches or orders. The portable space heater guide intentionally contains no retail links; the CPSC advises against an extension cord for that use.
 
 ## Editorial rules
 

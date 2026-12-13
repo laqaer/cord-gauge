@@ -87,7 +87,7 @@ export const products: AffiliateProduct[] = [
     awg: 12,
     lengthFt: 100,
     jacket: "SJTW outdoor, lighted end, marked 15 A",
-    note: "This is a 12 AWG cord. At 100 ft and 15 A the copper estimate is about 5.8 V (4.8%). The chart pick for that run is 10 AWG, which we are not linking until a checked in-stock listing exists.",
+    note: "This is a 12 AWG cord. At 100 ft and 15 A the copper estimate is about 5.8 V (4.8%). The chart pick for that run is 10 AWG, not this product.",
   },
   {
     asin: "B00065UZG8",
@@ -105,36 +105,20 @@ export const products: AffiliateProduct[] = [
   },
 ];
 
-export function selectProducts(input?: { pick?: Awg; lengthFt?: number; amps?: number }): {
-  products: AffiliateProduct[];
-  note: string | null;
-} {
-  if (!input?.pick) {
-    return { products: [...products], note: null };
+export function selectProducts(input?: { pick?: Awg; lengthFt?: number; amps?: number }) {
+  const { pick, lengthFt, amps } = input ?? {};
+  const matches = products.filter((product) => {
+    if (pick != null && product.awg !== pick) return false;
+    if (lengthFt != null && product.lengthFt !== lengthFt) return false;
+    return amps == null || recommendAwg(amps, product.lengthFt) >= product.awg;
+  });
+  // Never replace a missing pick with a different length or gauge.
+  if (matches.length || pick == null || lengthFt == null ||
+      (amps != null && recommendAwg(amps, lengthFt) < pick)) {
+    return { products: matches, search: null };
   }
-
-  const minLength = input.lengthFt ?? 0;
-  const matches = products
-    .filter((product) => {
-      if (product.awg !== input.pick || product.lengthFt < minLength) return false;
-      if (input.amps == null) return true;
-      return recommendAwg(input.amps, product.lengthFt) >= product.awg;
-    })
-    .sort((a, b) => a.lengthFt - b.lengthFt);
-
-  if (matches.length > 0) {
-    return { products: matches, note: null };
-  }
-
-  const otherGauge = products
-    .filter((product) => product.lengthFt >= minLength && product.awg !== input.pick)
-    .sort((a, b) => a.lengthFt - b.lengthFt || a.awg - b.awg);
-  const lengthLabel = minLength > 0 ? `${minLength} ft ` : "";
-
-  return {
-    products: otherGauge,
-    note: `The chart pick for this run is ${input.pick} AWG. CordGauge does not currently link a checked, in-stock ${lengthLabel}${input.pick} AWG cord. A cord below is a different gauge. It is not a substitute for that pick.`,
-  };
+  const label = `${lengthFt} ft ${pick} AWG extension cord`;
+  return { products: matches, search: { label, href: amazonSearchUrl(label) } };
 }
 
 export function productsForRun(input: {
@@ -143,11 +127,10 @@ export function productsForRun(input: {
   maxLengthFt: number;
   minLengthFt?: number;
 }): AffiliateProduct[] {
-  const selection = selectProducts({
-    pick: input.awg,
-    amps: input.amps,
-    lengthFt: input.minLengthFt,
-  });
-  if (selection.note) return [];
-  return selection.products.filter((product) => product.lengthFt <= input.maxLengthFt);
+  return products.filter((product) =>
+    product.awg === input.awg &&
+    product.lengthFt >= (input.minLengthFt ?? 0) &&
+    product.lengthFt <= input.maxLengthFt &&
+    recommendAwg(input.amps, product.lengthFt) >= product.awg
+  );
 }

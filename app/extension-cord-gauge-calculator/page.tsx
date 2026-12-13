@@ -52,7 +52,7 @@ export default function CalculatorPage() {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <JsonLd data={articleJsonLd({ headline: title, description, path, dateModified: "2026-12-03" })} />
+      <JsonLd data={articleJsonLd({ headline: title, description, path, dateModified: "2026-12-12" })} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -72,7 +72,7 @@ export default function CalculatorPage() {
           `At 100 feet the pick is ${recommendAwg(15, 100)} AWG, which drops ${formatDrop(recommendAwg(15, 100), 15, 100)}.`,
           `A 10 A load at 25 feet picks ${recommendAwg(10, 25)} AWG.`,
         ].join(" ")}
-        dek="Enter the nameplate, not the box. The result is a copper planning pick for a 120 V cord, plus a product link only when we have checked that the listing is that gauge and length and can be bought."
+        dek="Use the amps on your tool’s nameplate. Get a 120 V planning estimate and an Amazon link for that length and gauge. If we have no matching product, you’ll see a search instead."
       />
 
       <GaugePicker />
@@ -94,14 +94,12 @@ export default function CalculatorPage() {
           </li>
           <li>
             15 A at 100 ft → {sawHundred} AWG, {formatDrop(10, 15, 100)} on 10 AWG and{" "}
-            {formatDrop(12, 15, 100)} on 12 AWG. We do not currently link a 10 AWG cord. The
-            Southwire 100 ft cord is 12 AWG, so it is not that pick.{" "}
-            <AmazonLink asin="B00004SQF5" label="Southwire 12/3 SJTW 100 ft outdoor" />
+            {formatDrop(12, 15, 100)} on 12 AWG. A
+            12 AWG cord is not the chart pick for this run.
           </li>
           <li>
-            10 A at 25 ft → {recommendAwg(10, 25)} AWG. A heavier cord will also carry it. We do
-            not link a 16 AWG cord, because that is the light-duty aisle these guides tell you to
-            leave for a saw.
+            10 A at 25 ft → {recommendAwg(10, 25)} AWG. The calculator
+            links to a search for this size rather than a named product.
           </li>
         </ul>
         <p>
