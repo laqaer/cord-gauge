@@ -1,3 +1,4 @@
+import Script from "next/script";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -22,6 +23,7 @@ export default function HomePage() {
 
   return (
     <div className="hub">
+      <Script src="/illustration.js" strategy="afterInteractive" />
       <section className="bench-hero">
         <div className="bench-intro">
           <p className="bench-label">120 V · Copper extension cords</p>

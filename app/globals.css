@@ -850,7 +850,7 @@ select:focus-visible {
   .bench-hero { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:4%; }
 }
 @media(max-width:759px) {
-  .bench-intro .hero-cord { display:none; }
+  .bench-intro .hero-cord { margin-top:.75rem; }
   .bench-hero .instrument-head { gap:.5rem; }
   .site-nav { gap:.35rem 1rem; }
   .catalog-page { padding-top:2rem; }
